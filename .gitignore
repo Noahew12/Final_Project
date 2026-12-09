@@ -1,0 +1,7 @@
+# Lean build outputs and downloaded packages
+lean/.lake/
+# External reference repositories (fetch with tools/fetch_references.sh)
+sources/external/
+# Generated text dumps
+sources/*.txt
+__pycache__/

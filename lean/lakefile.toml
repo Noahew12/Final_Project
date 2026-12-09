@@ -1,0 +1,18 @@
+name = "ExponentialRamsey"
+version = "0.1.0"
+defaultTargets = ["ExponentialRamsey"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+# Pinned for reproducibility; bump with tools/update_mathlib.sh
+rev = "12684b83f9b4fb128b3f0fbe9553b3f6144cb253"
+
+[[lean_lib]]
+name = "ExponentialRamsey"
