@@ -24,10 +24,11 @@ Tag each Lean declaration that formalizes a numbered result with `[paper: Lemma 
 docstring, so that `tools/progress.py` can track it.
 
 Network hosts this needs: `releases.lean-lang.org`, `github.com`, `raw.githubusercontent.com`
-and the Mathlib cache hosts.
+and `cache.mathlib.org` (Mathlib build cache).
 
 ## Status
 
+- Builds cleanly against the pinned Mathlib (3 `sorry`s, no errors).
 - `lean/ExponentialRamsey/Basic.lean`: Ramsey numbers `R(k, ℓ)` for 2-colourings of `K_n`. The
   Erdős–Szekeres bound is stated but not proved yet (`sorry`).
 - `lean/ExponentialRamsey/MainResults.lean`: Theorems 1.1 and 1.2 are stated but not proved yet (`sorry`).
