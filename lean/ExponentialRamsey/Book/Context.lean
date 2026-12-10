@@ -32,6 +32,8 @@ structure Numeric (μ₀ : ℝ) (k ℓ : ℕ) : Prop where
   k_ge : 256 ≤ k
   inv_k_le : 1 / (k : ℝ) ≤ μ₀
   eps_half : eps k ^ (1 / 2 : ℝ) ≤ 1 / 2
+  eps_third : eps k ^ (1 / 2 : ℝ) ≤ 1 / 3
+  two_sqrt_eps_le : 2 * eps k ^ (1 / 2 : ℝ) ≤ μ₀
   alpha_lower : 4 / (k : ℝ) ^ 4 < eps k / k
   eps_alpha : 6 / (k : ℝ) ^ 4 ≤ eps k * (eps k / k)
   beta_lower : 1 / (k : ℝ) ^ 2 ≤ eps k / k / 4
