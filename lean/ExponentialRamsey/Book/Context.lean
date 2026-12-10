@@ -37,6 +37,9 @@ structure Numeric (μ₀ : ℝ) (k ℓ : ℕ) : Prop where
   alpha_lower : 4 / (k : ℝ) ^ 4 < eps k / k
   eps_alpha : 6 / (k : ℝ) ^ 4 ≤ eps k * (eps k / k)
   beta_lower : 1 / (k : ℝ) ^ 2 ≤ eps k / k / 4
+  /-- Used in Lemmas 7.5 and 7.10. -/
+  jump_bound : 2 * k + 2 * Real.log k / eps k +
+    (2 * eps k ^ (-(1 / 2 : ℝ)) + 1) * (k : ℝ) ^ (3 / 4 : ℝ) ≤ 3 * k
   /-- [paper: Lemma 5.6] `R(k, ℓ^{3/4}) ≥ k^6 R(k, ℓ^{2/3})`. -/
   ramsey_ratio : (k : ℝ) ^ 6 * ramsey k (ell23 ℓ) ≤ ramsey k (ell34 ℓ)
   /-- The numerical conditions in Lemma 4.1. -/
