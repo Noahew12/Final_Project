@@ -46,6 +46,8 @@ structure Numeric (μ₀ : ℝ) (k ℓ : ℕ) : Prop where
   n711b : eps k ^ (1 / 2 : ℝ) * (1 + eps k) ^ (⌈eps k ^ (-(1 / 4 : ℝ))⌉₊ +
     ⌈2 * eps k ^ (-(1 / 2 : ℝ))⌉₊) * (k : ℝ) ^ (3 / 4 : ℝ) / k ≤ eps k
   n711c : 1 ≤ eps k ^ (1 / 4 : ℝ) * k
+  /-- Used in Lemma 7.6. -/
+  two_eps_quarter : 2 * eps k ^ (1 / 4 : ℝ) ≤ 1
   /-- Used in Lemmas 7.5 and 7.10. -/
   jump_bound : 2 * k + 2 * Real.log k / eps k +
     (2 * eps k ^ (-(1 / 2 : ℝ)) + 1) * (k : ℝ) ^ (3 / 4 : ℝ) ≤ 3 * k
