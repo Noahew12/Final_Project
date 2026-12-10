@@ -184,6 +184,115 @@ theorem err85_le {η : ℝ} (hη : 0 < η) : ∀ᶠ k : ℕ in atTop, Context.er
   have : 3 * u * k = 3 * (k : ℝ) ^ (15 / 16 : ℝ) := by rw [mul_assoc, huk]
   linarith
 
+theorem err85_le_explicit :
+    ∀ᶠ k : ℕ in atTop, Context.err85 k ≤ 20 * (k : ℝ) ^ (15 / 16 : ℝ) * (1 + Real.log k) := by
+  filter_upwards [eventually_ge_atTop 2, eventually_uu_le (1 / 16) (by norm_num)] with k hk2 hu
+  have hk1 : 1 ≤ k := by omega
+  have hk0 : (0 : ℝ) < k := by
+    have : (2 : ℝ) ≤ k := by exact_mod_cast hk2
+    linarith
+  have hupos := uu_pos hk1
+  have hε := ExponentialRamsey.eps_pos hk1
+  set u := uu k
+  have hs : eps k ^ (1 / 2 : ℝ) = u ^ 2 := eps_half_eq hk1
+  have he : eps k = u ^ 4 := eps_eq_uu hk1
+  have hq : eps k ^ (1 / 4 : ℝ) = u := eps_quarter_eq hk1
+  have hu_def : u = (k : ℝ) ^ (-(1 / 16 : ℝ)) := rfl
+  -- `u² k = k^{7/8}`, `u k = k^{15/16}`, `1/ε = k^{1/4}`
+  have hu2k : u ^ 2 * k = (k : ℝ) ^ (7 / 8 : ℝ) := by
+    rw [hu_def, ← Real.rpow_natCast, ← Real.rpow_mul hk0.le, ← Real.rpow_add_one hk0.ne']; norm_num
+  have huk : u * k = (k : ℝ) ^ (15 / 16 : ℝ) := by
+    rw [hu_def, ← Real.rpow_add_one hk0.ne']; norm_num
+  have hεinv : 1 / eps k = (k : ℝ) ^ (1 / 4 : ℝ) := by
+    rw [eps, one_div, ← Real.rpow_neg hk0.le, neg_neg]
+  unfold Context.err85 Context.errZ
+  rw [hs, hq]
+  have hu1 : u ^ 2 ≤ 1 / 2 := by nlinarith
+  have hden : 1 / 2 ≤ 1 - u ^ 2 := by linarith
+  have hden0 : 0 < 1 - u ^ 2 := by linarith
+  -- `(1+ε)²/(1 - u²) - 1 ≤ 8 u²`
+  have hrat : (1 + eps k) ^ 2 / (1 - u ^ 2) - 1 ≤ 8 * u ^ 2 := by
+    rw [he, sub_le_iff_le_add, div_le_iff₀ hden0]
+    set v := u ^ 2 with hv
+    have hv0 : 0 < v := by positivity
+    have hv1 : v ≤ 1 / 256 := by
+      rw [hv]; have := pow_le_pow_left₀ hupos.le hu 2; linarith [show ((1 : ℝ) / 16) ^ 2 = 1 / 256 by norm_num]
+    have h4 : u ^ 4 = v ^ 2 := by rw [hv]; ring
+    rw [h4]
+    have : 10 * v ^ 2 + v ^ 4 ≤ 7 * v := by nlinarith [pow_pos hv0 2, pow_pos hv0 3, pow_pos hv0 4]
+    nlinarith
+  have hlog : 0 ≤ Real.log k := Real.log_nonneg (by exact_mod_cast hk1)
+  have h2' : 2 * Real.log k / eps k = 2 * (k : ℝ) ^ (1 / 4 : ℝ) * Real.log k := by
+    rw [div_eq_mul_one_div (2 * Real.log k), hεinv]; ring
+  rw [h2']
+  have hfrac : (2 * (k : ℝ) ^ (7 / 8 : ℝ) + 2 * (k : ℝ) ^ (1 / 4 : ℝ) * Real.log k + 2) /
+      (1 - u ^ 2) ≤ 2 * (2 * (k : ℝ) ^ (7 / 8 : ℝ) + 2 * (k : ℝ) ^ (1 / 4 : ℝ) * Real.log k + 2) := by
+    rw [div_le_iff₀ hden0]
+    have : 0 ≤ 2 * (k : ℝ) ^ (7 / 8 : ℝ) + 2 * (k : ℝ) ^ (1 / 4 : ℝ) * Real.log k + 2 := by positivity
+    nlinarith
+  have hk8 : (k : ℝ) * ((1 + eps k) ^ 2 / (1 - u ^ 2) - 1) ≤ 8 * (k : ℝ) ^ (7 / 8 : ℝ) := by
+    rw [← hu2k]
+    have := mul_le_mul_of_nonneg_left hrat hk0.le
+    linarith
+  have : 3 * u * k = 3 * (k : ℝ) ^ (15 / 16 : ℝ) := by rw [mul_assoc, huk]
+  have hk1' : (1 : ℝ) ≤ k := by exact_mod_cast hk1
+  have p1 : (k : ℝ) ^ (7 / 8 : ℝ) ≤ (k : ℝ) ^ (15 / 16 : ℝ) :=
+    Real.rpow_le_rpow_of_exponent_le hk1' (by norm_num)
+  have p2 : (k : ℝ) ^ (1 / 4 : ℝ) ≤ (k : ℝ) ^ (15 / 16 : ℝ) :=
+    Real.rpow_le_rpow_of_exponent_le hk1' (by norm_num)
+  have p3 : (1 : ℝ) ≤ (k : ℝ) ^ (15 / 16 : ℝ) := Real.one_le_rpow hk1' (by norm_num)
+  have p4 : (k : ℝ) ^ (1 / 4 : ℝ) * Real.log k ≤ (k : ℝ) ^ (15 / 16 : ℝ) * Real.log k :=
+    mul_le_mul_of_nonneg_right p2 hlog
+  have p5 : 0 ≤ (k : ℝ) ^ (15 / 16 : ℝ) * Real.log k := by positivity
+  nlinarith
+
+
+theorem err85_nonneg : ∀ᶠ k : ℕ in atTop, 0 ≤ Context.err85 k := by
+  filter_upwards [eventually_ge_atTop 1, eventually_uu_le (1 / 16) (by norm_num)] with k hk1 hu
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk1
+  have hupos := uu_pos hk1
+  have hε := ExponentialRamsey.eps_pos hk1
+  unfold Context.err85 Context.errZ
+  rw [eps_half_eq hk1, eps_quarter_eq hk1]
+  have hden : 0 < 1 - uu k ^ 2 := by nlinarith
+  have hrat : 0 ≤ (1 + eps k) ^ 2 / (1 - uu k ^ 2) - 1 := by
+    rw [sub_nonneg, le_div_iff₀ hden, one_mul]; nlinarith [pow_pos hupos 2]
+  have hlog : 0 ≤ Real.log k := Real.log_nonneg (by exact_mod_cast hk1)
+  have : 0 ≤ (2 * (k : ℝ) ^ (7 / 8 : ℝ) + 2 * Real.log k / eps k + 2) / (1 - uu k ^ 2) := by
+    positivity
+  positivity
+
+/-- `err85 k · (4 log k + 2) ≤ ηk` for large `k`. -/
+theorem err85_mul_log_le {η : ℝ} (hη : 0 < η) :
+    ∀ᶠ k : ℕ in atTop, Context.err85 k * (4 * Real.log k + 2) ≤ η * k := by
+  filter_upwards [err85_le_explicit, eventually_ge_atTop 3,
+    eventually_log_le_rpow (r := 1 / 64) (c := 1) (by norm_num) one_pos,
+    eventually_rpow_le (r := 15 / 16 + 1 / 32) (by norm_num) 320 hη] with k hE hk3 hlog hk
+  have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast (show 1 ≤ k by omega)
+  have hk0 : (0 : ℝ) < k := by linarith
+  have hl0 : 0 ≤ Real.log k := Real.log_nonneg hk1
+  have hl1 : 1 ≤ Real.log k := by
+    rw [Real.le_log_iff_exp_le hk0]
+    have := Real.exp_one_lt_d9
+    have : (3 : ℝ) ≤ k := by exact_mod_cast hk3
+    linarith
+  -- `(1 + log k)(4 log k + 2) ≤ 16 (log k)² ≤ 16 k^{1/32}`
+  have h1 : (1 + Real.log k) * (4 * Real.log k + 2) ≤ 16 * (k : ℝ) ^ (1 / 32 : ℝ) := by
+    have hsq : Real.log k ^ 2 ≤ (k : ℝ) ^ (1 / 32 : ℝ) := by
+      have h := pow_le_pow_left₀ hl0 (show Real.log k ≤ (k : ℝ) ^ (1 / 64 : ℝ) by linarith) 2
+      calc Real.log k ^ 2 ≤ ((k : ℝ) ^ (1 / 64 : ℝ)) ^ 2 := h
+        _ = (k : ℝ) ^ (1 / 32 : ℝ) := by
+            rw [← Real.rpow_natCast, ← Real.rpow_mul hk0.le]; norm_num
+    nlinarith
+  calc Context.err85 k * (4 * Real.log k + 2) ≤ 20 * (k : ℝ) ^ (15 / 16 : ℝ) * (1 + Real.log k) *
+        (4 * Real.log k + 2) := mul_le_mul_of_nonneg_right hE (by positivity)
+    _ = 20 * (k : ℝ) ^ (15 / 16 : ℝ) * ((1 + Real.log k) * (4 * Real.log k + 2)) := by ring
+    _ ≤ 20 * (k : ℝ) ^ (15 / 16 : ℝ) * (16 * (k : ℝ) ^ (1 / 32 : ℝ)) :=
+        mul_le_mul_of_nonneg_left h1 (by positivity)
+    _ = 320 * (k : ℝ) ^ (15 / 16 + 1 / 32 : ℝ) := by
+        rw [Real.rpow_add hk0]; ring
+    _ ≤ η * k := hk
+
 theorem ramsey34_le {η : ℝ} (hη : 0 < η) :
     ∀ᶠ k : ℕ in atTop, ∀ ℓ ≤ k, (ramsey k (ell34 ℓ) : ℝ) ≤ exp (η * k) := by
   filter_upwards [eventually_ge_atTop 2,
