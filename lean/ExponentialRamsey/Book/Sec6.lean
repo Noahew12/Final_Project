@@ -144,6 +144,11 @@ namespace Context
 variable {μ₀ : ℝ} {k ℓ : ℕ} {μ : ℝ} {ini : Config G} (C : Context μ₀ k ℓ μ ini)
 include C
 
+omit C in
+theorem X_subset_of_mem_degSteps {i : ℕ} (hi : i ∈ degSteps k ℓ μ ini) :
+    (state k ℓ μ ini i).X ⊆ (state k ℓ μ ini (i - 1)).X := by
+  rw [state_of_mem_degSteps hi]; exact degKeep_subset
+
 theorem lt_finalStep_of_mem_degSteps {i : ℕ} (hi : i ∈ degSteps k ℓ μ ini) :
     i - 1 < finalStep k ℓ μ ini := by
   have := mem_degSteps.1 hi; omega

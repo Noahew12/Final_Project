@@ -37,6 +37,15 @@ structure Numeric (μ₀ : ℝ) (k ℓ : ℕ) : Prop where
   alpha_lower : 4 / (k : ℝ) ^ 4 < eps k / k
   eps_alpha : 6 / (k : ℝ) ^ 4 ≤ eps k * (eps k / k)
   beta_lower : 1 / (k : ℝ) ^ 2 ≤ eps k / k / 4
+  /-- Used in Lemma 7.8. -/
+  n78 : 2 / (k : ℝ) ^ 2 ≤ eps k ^ (1 / 2 : ℝ) / k
+  /-- Used in Lemma 7.9. -/
+  n79 : (1 + eps k) ^ (eps k ^ (-(1 / 4 : ℝ)) + 1) ≤ 1 + 2 * eps k ^ (3 / 4 : ℝ)
+  /-- Used in Lemma 7.11. -/
+  n711a : (1 + eps k) ^ (⌈eps k ^ (-(1 / 4 : ℝ))⌉₊ + 1) ≤ 2
+  n711b : eps k ^ (1 / 2 : ℝ) * (1 + eps k) ^ (⌈eps k ^ (-(1 / 4 : ℝ))⌉₊ +
+    ⌈2 * eps k ^ (-(1 / 2 : ℝ))⌉₊) * (k : ℝ) ^ (3 / 4 : ℝ) / k ≤ eps k
+  n711c : 1 ≤ eps k ^ (1 / 4 : ℝ) * k
   /-- Used in Lemmas 7.5 and 7.10. -/
   jump_bound : 2 * k + 2 * Real.log k / eps k +
     (2 * eps k ^ (-(1 / 2 : ℝ)) + 1) * (k : ℝ) ^ (3 / 4 : ℝ) ≤ 3 * k
