@@ -46,6 +46,10 @@ structure Numeric (μ₀ : ℝ) (k ℓ : ℕ) : Prop where
   n711b : eps k ^ (1 / 2 : ℝ) * (1 + eps k) ^ (⌈eps k ^ (-(1 / 4 : ℝ))⌉₊ +
     ⌈2 * eps k ^ (-(1 / 2 : ℝ))⌉₊) * (k : ℝ) ^ (3 / 4 : ℝ) / k ≤ eps k
   n711c : 1 ≤ eps k ^ (1 / 4 : ℝ) * k
+  /-- Used in Claim 8.2. -/
+  n82 : (1 - eps k ^ (1 / 2 : ℝ)) * (1 + eps k) ^ (eps k ^ (-(1 / 4 : ℝ))) ≤ 1 - eps k
+  /-- Used in Claim 8.4. -/
+  n84 : (1 + eps k) ^ (2 * eps k ^ (-(1 / 2 : ℝ)) + 1) ≤ 2
   /-- Used in Lemma 7.6. -/
   two_eps_quarter : 2 * eps k ^ (1 / 4 : ℝ) ≤ 1
   /-- Used in Lemmas 7.5 and 7.10. -/
