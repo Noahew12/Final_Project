@@ -4,6 +4,9 @@ Statements of the main theorems of Campos–Griffiths–Morris–Sahasrabudhe,
 -/
 import ExponentialRamsey.Diag.AppendixA2
 import ExponentialRamsey.OffDiag.Sec10b
+import ExponentialRamsey.NearDiag.Sec14d
+import ExponentialRamsey.NearDiag.AppendixB2
+import ExponentialRamsey.NearDiag.AppendixC2
 
 namespace ExponentialRamsey
 
@@ -18,7 +21,7 @@ theorem diagonal_ramsey :
 The `o(k)` term is expressed as: for every `η > 0`, the error is at most `η k` once `k` is large. -/
 theorem off_diagonal_ramsey :
     ∃ δ > (0 : ℝ), ∀ η > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ ℓ ≤ k,
-      (ramsey k ℓ : ℝ) ≤ Real.exp (-δ * ℓ + η * k) * (k + ℓ).choose ℓ := by
-  sorry
+      (ramsey k ℓ : ℝ) ≤ Real.exp (-δ * ℓ + η * k) * (k + ℓ).choose ℓ :=
+  off_diagonal_ramsey_of lemma_13_7 lemma_13_8
 
 end ExponentialRamsey

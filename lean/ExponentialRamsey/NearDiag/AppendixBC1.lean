@@ -80,7 +80,7 @@ theorem fstar_eq {ν θ x y : ℝ} (hθ : 0 < θ) (hx : x ≤ 1) :
 
 /-- [paper: Observation B.1(a)] `G*` is increasing in `x`. -/
 theorem gstar_mono {μ γ x x' y : ℝ} (hμ0 : 0 < μ) (hμ1 : μ < 1) (hx0 : 0 ≤ x) (hxx' : x ≤ x')
-    (hy : 0 ≤ y) (hxy : 0 < x + y) : Gstar μ γ x y ≤ Gstar μ γ x' y := by
+    (hy : 0 ≤ y) : Gstar μ γ x y ≤ Gstar μ γ x' y := by
   unfold Gstar
   have h1 : 0 ≤ Real.log (1 / (1 - μ)) := by
     apply Real.log_nonneg; rw [le_div_iff₀ (by linarith)]; linarith
