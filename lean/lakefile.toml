@@ -17,3 +17,6 @@ rev = "12684b83f9b4fb128b3f0fbe9553b3f6144cb253"
 
 [[lean_lib]]
 name = "ExponentialRamsey"
+# Our files are not in the module system; this silences Lake's per-import warning, whose
+# copies otherwise pile up in the build logs of dependent modules (exponentially).
+allowNonModules = true
