@@ -2,7 +2,7 @@
 
 A copy of the conversation between me and Claude (Claude Code). Times are UTC. Claude's work steps (commands, file edits) are collapsed under “▸ steps”; click to expand.
 
-## Messages
+## Messages sent by Noah
 
 1. [My goal for a class project is to formalize this paper, partly or entirely, in Lean, with …](#you-message-1) <sub>2026-12-09 20:08</sub>
 2. [Walk me through what you've done so far.](#you-message-2) <sub>2026-12-09 20:13</sub>
@@ -32,7 +32,7 @@ A copy of the conversation between me and Claude (Claude Code). Times are UTC. C
 >
 > Also, set up the repository. One directory should be called "lean" with all the tools you need for lean. Another one is "sources" containing the paper and any other necessary references. The final one is "tools" with your programs.
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -187,7 +187,7 @@ I'm waiting for the Mathlib download to finish; I'll build and check the Lean fi
 
 > Walk me through what you've done so far.
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -261,7 +261,7 @@ A natural first milestone is proving the Erdős–Szekeres bound in Lean 4, sinc
 
 > Are you still running tasks in the background? Can I shut off my computer?
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -320,7 +320,7 @@ Mathlib downloaded. Now building the project:
 
 > Alright, is everything set up now?
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -356,7 +356,7 @@ One more step: I'll save a setup script to the project's environment, so future 
 
 > can I give you permission to update environments at will?
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -389,7 +389,7 @@ A good next step is proving the Erdős–Szekeres bound in Lean.
 
 > Alright. Where can I find the lean file? I'd like to edit it/see changes
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -424,7 +424,7 @@ Then open the `lean` folder (not the repo root) in VS Code with the **Lean 4** e
 
 > Give instructions to open the folder & push changes in vs code. I already have github installed on there
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -474,7 +474,7 @@ Then tell me you pushed, and I'll pull your changes before doing anything else.
 
 > Lets pick up where we left off. Summarize whats been done so far
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -526,7 +526,7 @@ Should I re-download Mathlib and start on the Erdős–Szekeres proof?
 
 > I'd like you to organize your work in the following way: first, present all relevant definitions and state the theorem clearly. Then, prove the theorem. The proof can be as long as you want. Do you understand?
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -557,7 +557,7 @@ Which theorem should we start with?
 
 > No need to stop after phase 1, just follow my suggestions. I'd like you to prove Theorem 1.1 and Theorem 1.2 as similarly to the paper as possible. Come back to me after you've proven both fully.
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -1070,7 +1070,7 @@ You've hit your 5-hour limit · resets 2am (UTC)
 
 > will you keep going when your limit resets?
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -1083,7 +1083,7 @@ You've hit your 5-hour limit · resets 2am (UTC)
 
 > Continue until you are done
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -1102,7 +1102,7 @@ You've hit your 5-hour limit · resets 2am (UTC)
 
 > I hit my usage limit while you were working, but it has reset now. Please continue from where you left off.
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -1567,7 +1567,7 @@ Committed and pushed. The clean full build is still running in the background.
 
 > You're all finished?
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -1630,7 +1630,7 @@ Both are in `lean/ExponentialRamsey/MainResults.lean`. `#print axioms` shows eac
 > 1. How closely did you follow the paper? Mention where you diverged
 > 2. How closely did you follow the lean 3 formalization? What would you have done differently if you hadn't followed it?
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
@@ -1693,7 +1693,7 @@ The fairest summary is that his code influenced how I organized Sections 4–12 
 
 > What are the final number of lemmas, theorems, appendices, etc., that you formalized
 
-[↑ back to messages](#messages)
+[↑ back to messages](#messages-sent-by-noah)
 
 #### Claude
 
